@@ -70,5 +70,6 @@
       "PowerShell(git push * --mirror*)"
     ]
   },
+  "cleanupPeriodDays": 99999,
   "agentPushNotifEnabled": true
 }
