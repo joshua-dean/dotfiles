@@ -30,12 +30,12 @@ if (-not ((wsl -l -q) -replace "`0" -contains $Distro)) {
 
 # 4. Apply the flake straight from GitHub (no git needed yet). Uses `boot` + restart
 #    because it renames the default user (nixos -> josh), per the NixOS-WSL docs.
-$flake = "github:joshua-dean/dotfiles/nixos-wsl#nixos"
+$flake = "github:joshua-dean/dotfiles/main#nixos"
 Invoke-Wsl -d $Distro -- sudo nixos-rebuild boot --refresh --flake $flake --option experimental-features "nix-command flakes"
 wsl --shutdown  # also applies .wslconfig
 wsl -d $Distro --user root exit
 wsl -t $Distro
 
 # 5. Clone the repo inside WSL; Home Manager's symlinks point at this checkout
-Invoke-Wsl -d $Distro -- bash -c '[ -d ~/code/dotfiles ] || git clone -b nixos-wsl https://github.com/joshua-dean/dotfiles ~/code/dotfiles'
+Invoke-Wsl -d $Distro -- bash -c '[ -d ~/code/dotfiles ] || git clone https://github.com/joshua-dean/dotfiles ~/code/dotfiles'
 Write-Host "Done. Start with: wsl -d $Distro"

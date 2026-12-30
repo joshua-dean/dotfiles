@@ -42,6 +42,10 @@ e.g. `🤖 Issue, repro, and proposed fix identified using assistance from Claud
 
 Place it at the end of the issue body.
 
+## UI
+
+- Exit screens and "are you sure" prompts (quit, discard, delete, overwrite), in anything we build: follow `~/code/dotfiles/claude/ui_exit_prompts.md`
+
 ## Python Conventions
 
 ### Docstrings
